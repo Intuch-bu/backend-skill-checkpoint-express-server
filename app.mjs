@@ -1,4 +1,5 @@
 import express from "express";
+import connectionPool from "./utils/db.mjs";
 
 const app = express();
 const port = 4000;
@@ -9,6 +10,22 @@ app.get("/test", (req, res) => {
   return res.json("Server API is working 🚀");
 });
 
+app.get("/test-db", async (req, res) => {
+  try {
+    const result = await connectionPool.query("SELECT NOW() AS current_time");
+    return res.json({
+      message: "Database connection successful! 🚀",
+      serverTime: result.rows[0].current_time,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: "Database connection failed! ❌",
+      error: error.message,
+    });
+  }
+});
+
 app.listen(port, () => {
   console.log(`Server is running at ${port}`);
 });
+
