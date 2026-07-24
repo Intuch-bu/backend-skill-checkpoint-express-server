@@ -1,5 +1,7 @@
 import express from "express";
 import connectionPool from "./utils/db.mjs";
+import questionRouter from "./routes/questions.mjs";
+import answerRouter from "./routes/answers.mjs";
 
 const app = express();
 const port = 4000;
@@ -25,7 +27,9 @@ app.get("/test-db", async (req, res) => {
   }
 });
 
-app.listen(port, () => {
-  console.log(`Server is running at ${port}`);
-});
+app.use("/questions", questionRouter);
+app.use("/answers", answerRouter);
 
+app.listen(port, () => {
+  console.log(`Server is running at port ${port}`);
+});
